@@ -45,7 +45,7 @@ def save_session():
 
     os.rename(CURRENT_LOG_FILE, new_name)
 
-    # nouveau fichier temporaire
+    # new temp file
     CURRENT_LOG_FILE = os.path.join(BASE_DIR, "storage", "requests_tmp.json")
 
     with open(CURRENT_LOG_FILE, "w") as f:
@@ -69,9 +69,12 @@ def reset_session():
         json.dump([], f)
 
 def import_session(file_content):
-    global CURRENT_LOG_FILE
+    try:
+        global CURRENT_LOG_FILE
 
-    data = json.loads(file_content)
+        data = json.loads(file_content)
 
-    with open(CURRENT_LOG_FILE, "w") as f:
-        json.dump(data, f, indent=2)
+        with open(CURRENT_LOG_FILE, "w") as f:
+            json.dump(data, f, indent=2)
+    except Exception as e:
+        print(f"An error occured while importing the file.\nError: {e}")
