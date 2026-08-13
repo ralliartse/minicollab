@@ -50,7 +50,7 @@ class LoggingDNSProtocol(DNSDatagramProtocol):
         except Exception as e:
             print("❌ DNS log error:", e)
 
-        # ✅ IMPORTANT → laisser Twisted continuer
+        # let Twisted continue
         return super().datagramReceived(data, addr)
     
     
@@ -91,7 +91,6 @@ class LoggingDNSProtocol(DNSDatagramProtocol):
 
         except Exception:
             return "parse-error"
-
 
 
 def setup_dns():

@@ -7,7 +7,7 @@
     <li>It should be used to test for SSRF vulnerability</li>
 </ul>
 
-<h1>How to use this tool</h1>
+<h1><u>How to use this tool</u></h1>
 
 <ul>
     <li>Be sure you are using minimum python 3.12.x</li>
